@@ -209,6 +209,18 @@ class Comments_Tinymce_Admin {
 			} else {
 				add_option( 'comment_tinymce_in_edit_comment', sanitize_text_field($_POST['comment_tinymce_in_edit_comment']), null, 'no' );
 			}
+
+			if ( $comment_tinymce_options['comment_tinymce_fullscreen'] !== false ) {
+				update_option( 'comment_tinymce_fullscreen', sanitize_text_field($_POST['comment_tinymce_fullscreen']) );
+			} else {
+				add_option( 'comment_tinymce_fullscreen', sanitize_text_field($_POST['comment_tinymce_fullscreen']), null, 'no' );
+			}
+
+			if ( $comment_tinymce_options['comment_tinymce_extended_toolbar'] !== false ) {
+				update_option( 'comment_tinymce_extended_toolbar', sanitize_text_field($_POST['comment_tinymce_extended_toolbar']) );
+			} else {
+				add_option( 'comment_tinymce_extended_toolbar', sanitize_text_field($_POST['comment_tinymce_extended_toolbar']), null, 'no' );
+			}
 			
 			wp_redirect( admin_url( 'admin.php?page=comment-tinymce&update-status=true' ) );
 

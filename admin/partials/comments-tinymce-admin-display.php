@@ -105,6 +105,20 @@ $comment_tinymce_options = Comments_Tinymce::comment_tinymce_get_options();
                         <?php if(isset($comment_tinymce_options['comment_tinymce_in_edit_comment']) && $comment_tinymce_options['comment_tinymce_in_edit_comment'])  echo 'checked="checked"'; else ''; ?>/>
                     </td>
                 </tr>
+                <tr>
+                    <th scope="row"><?php echo esc_html( 'Disable Fullscreen option', 'comment-tinymce' ); ?></th>
+                    <td>
+                        <input type="checkbox" name="comment_tinymce_fullscreen" id="comment_tinymce_fullscreen" value="1"
+                        <?php if(isset($comment_tinymce_options['comment_tinymce_fullscreen']) && $comment_tinymce_options['comment_tinymce_fullscreen'])  echo 'checked="checked"'; else ''; ?>/>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php echo esc_html( 'Disable Extended toolbar option', 'comment-tinymce' ); ?></th>
+                    <td>
+                        <input type="checkbox" name="comment_tinymce_extended_toolbar" id="comment_tinymce_extended_toolbar" value="1"
+                        <?php if(isset($comment_tinymce_options['comment_tinymce_extended_toolbar']) && $comment_tinymce_options['comment_tinymce_extended_toolbar'])  echo 'checked="checked"'; else ''; ?>/>
+                    </td>
+                </tr>
             </table>
             <p class="submit">
                 <input type="submit" name="Submit" class="button-primary"
