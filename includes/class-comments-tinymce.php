@@ -211,6 +211,7 @@ class Comments_Tinymce {
 		$load_comment_tinymce = $this->comment_tinymce_get_options();
 		$this->loader->add_filter('tiny_mce_before_init', $plugin_public, 'comment_tinymce_customize', 20, 2); 
 		$this->loader->add_filter( 'mce_buttons', $this, 'remove_blockquote_button' );
+		$this->loader->add_filter( 'mce_buttons_2', $this, 'remove_extended_toolbar_buttons' );
 		$this->loader->add_filter( 'quicktags_settings', $this, 'remove_quicktags_buttons');
 		$this->loader->add_filter( 'wp_editor_settings', $this, 'disable_quicktags_globally', 10, 2 );
 
@@ -262,6 +263,25 @@ class Comments_Tinymce {
 
 		if ( ! empty( $options['comment_tinymce_blockquote'] ) ) {
 			$buttons = array_diff( $buttons, array( 'blockquote' ) );
+		}
+
+		if ( ! empty( $options['comment_tinymce_fullscreen'] ) ) {
+			$buttons = array_diff( $buttons, array( 'fullscreen' ) );
+		}
+
+		if ( ! empty( $options['comment_tinymce_extended_toolbar'] ) ) {
+			$buttons = array_diff( $buttons, array( 'wp_adv' ) );
+		}
+
+		return $buttons;
+	}
+
+	public function remove_extended_toolbar_buttons( $buttons ) {
+
+		$options = self::comment_tinymce_get_options();
+
+		if ( ! empty( $options['comment_tinymce_extended_toolbar'] ) ) {
+			return array();
 		}
 
 		return $buttons;
@@ -320,6 +340,8 @@ class Comments_Tinymce {
 	 	$options['comment_tinymce_blockquote'] = get_option( 'comment_tinymce_blockquote' );
 		$options['comment_tinymce_code_text_tab'] = get_option( 'comment_tinymce_code_text_tab' );
 		$options['comment_tinymce_in_edit_comment'] = get_option( 'comment_tinymce_in_edit_comment' );
+		$options['comment_tinymce_fullscreen'] = get_option( 'comment_tinymce_fullscreen' );
+		$options['comment_tinymce_extended_toolbar'] = get_option( 'comment_tinymce_extended_toolbar' );
 		
 		return $options;
 
