@@ -74,7 +74,6 @@ class Comments_Tinymce {
 		}
 		$this->plugin_name = 'comments-tinymce';
 
-		$this->comment_tinymce_get_options[] = $this->comment_tinymce_get_options();
 		$this->load_dependencies();
 		$this->set_locale();
 		$this->define_admin_hooks();
@@ -342,6 +341,7 @@ class Comments_Tinymce {
 		$options['comment_tinymce_in_edit_comment'] = get_option( 'comment_tinymce_in_edit_comment' );
 		$options['comment_tinymce_fullscreen'] = get_option( 'comment_tinymce_fullscreen' );
 		$options['comment_tinymce_extended_toolbar'] = get_option( 'comment_tinymce_extended_toolbar' );
+		$options['comment_tinymce_strip_paste'] = get_option( 'comment_tinymce_strip_paste' );
 		
 		return $options;
 

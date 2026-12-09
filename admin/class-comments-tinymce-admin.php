@@ -134,96 +134,37 @@ class Comments_Tinymce_Admin {
 
 	public function comment_tinymce_update_settings(){
 
-		$comment_tinymce_object = new Comments_Tinymce;
-		$comment_tinymce_options = $comment_tinymce_object->comment_tinymce_get_options();
-
-
 		if ( ! current_user_can( 'manage_options' ) )  {
-			wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
+			wp_die( __( 'You do not have sufficient permissions to access this page.', 'comments-tinymce' ) );
 		}
-		
-		if ( ! empty( $_POST ) && check_admin_referer( -1, 'save_comment_tinymce_options' ) ) {
 
-			if ( $comment_tinymce_options['comment_tinymce_heading_one'] !== false ) {
-				update_option( 'comment_tinymce_heading_one', sanitize_text_field($_POST['comment_tinymce_heading_one']) );
-			} else {
-				add_option( 'comment_tinymce_heading_one', sanitize_text_field($_POST['comment_tinymce_heading_one']), null, 'no' );
-			}
-
-			if ( $comment_tinymce_options['comment_tinymce_heading_two'] !== false ) {
-				update_option( 'comment_tinymce_heading_two', sanitize_text_field($_POST['comment_tinymce_heading_two']) );
-			} else {
-				add_option( 'comment_tinymce_heading_two', sanitize_text_field($_POST['comment_tinymce_heading_two']), null, 'no' );
-			}
-
-			if ( $comment_tinymce_options['comment_tinymce_heading_three'] !== false ) {
-				update_option( 'comment_tinymce_heading_three', sanitize_text_field($_POST['comment_tinymce_heading_three']) );
-			} else {
-				add_option( 'comment_tinymce_heading_three', sanitize_text_field($_POST['comment_tinymce_heading_three']), null, 'no' );
-			}
-
-			if ( $comment_tinymce_options['comment_tinymce_heading_four'] !== false ) {
-				update_option( 'comment_tinymce_heading_four', sanitize_text_field($_POST['comment_tinymce_heading_four']) );
-			} else {
-				add_option( 'comment_tinymce_heading_four', sanitize_text_field($_POST['comment_tinymce_heading_four']), null, 'no' );
-			}
-
-			if ( $comment_tinymce_options['comment_tinymce_heading_five'] !== false ) {
-				update_option( 'comment_tinymce_heading_five', sanitize_text_field($_POST['comment_tinymce_heading_five']) );
-			} else {
-				add_option( 'comment_tinymce_heading_five', sanitize_text_field($_POST['comment_tinymce_heading_five']), null, 'no' );
-			}
-
-			if ( $comment_tinymce_options['comment_tinymce_heading_six'] !== false ) {
-				update_option( 'comment_tinymce_heading_six', sanitize_text_field($_POST['comment_tinymce_heading_six']) );
-			} else {
-				add_option( 'comment_tinymce_heading_six', sanitize_text_field($_POST['comment_tinymce_heading_six']), null, 'no' );
-			}
-
-			if ( $comment_tinymce_options['comment_tinymce_media_btn'] !== false ) {
-				update_option( 'comment_tinymce_media_btn', sanitize_text_field($_POST['comment_tinymce_media_btn']) );
-			} else {
-				add_option( 'comment_tinymce_media_btn', sanitize_text_field($_POST['comment_tinymce_media_btn']), null, 'no' );
-			}
-
-			if ( $comment_tinymce_options['comment_tinymce_pre_tag'] !== false ) {
-				update_option( 'comment_tinymce_pre_tag', sanitize_text_field($_POST['comment_tinymce_pre_tag']) );
-			} else {
-				add_option( 'comment_tinymce_pre_tag', sanitize_text_field($_POST['comment_tinymce_pre_tag']), null, 'no' );
-			}
-
-			if ( $comment_tinymce_options['comment_tinymce_blockquote'] !== false ) {
-				update_option( 'comment_tinymce_blockquote', sanitize_text_field($_POST['comment_tinymce_blockquote']) );
-			} else {
-				add_option( 'comment_tinymce_blockquote', sanitize_text_field($_POST['comment_tinymce_blockquote']), null, 'no' );
-			}
-
-			if ( $comment_tinymce_options['comment_tinymce_code_text_tab'] !== false ) {
-				update_option( 'comment_tinymce_code_text_tab', sanitize_text_field($_POST['comment_tinymce_code_text_tab']) );
-			} else {
-				add_option( 'comment_tinymce_code_text_tab', sanitize_text_field($_POST['comment_tinymce_code_text_tab']), null, 'no' );
-			}
-
-			if ( $comment_tinymce_options['comment_tinymce_in_edit_comment'] !== false ) {
-				update_option( 'comment_tinymce_in_edit_comment', sanitize_text_field($_POST['comment_tinymce_in_edit_comment']) );
-			} else {
-				add_option( 'comment_tinymce_in_edit_comment', sanitize_text_field($_POST['comment_tinymce_in_edit_comment']), null, 'no' );
-			}
-
-			if ( $comment_tinymce_options['comment_tinymce_fullscreen'] !== false ) {
-				update_option( 'comment_tinymce_fullscreen', sanitize_text_field($_POST['comment_tinymce_fullscreen']) );
-			} else {
-				add_option( 'comment_tinymce_fullscreen', sanitize_text_field($_POST['comment_tinymce_fullscreen']), null, 'no' );
-			}
-
-			if ( $comment_tinymce_options['comment_tinymce_extended_toolbar'] !== false ) {
-				update_option( 'comment_tinymce_extended_toolbar', sanitize_text_field($_POST['comment_tinymce_extended_toolbar']) );
-			} else {
-				add_option( 'comment_tinymce_extended_toolbar', sanitize_text_field($_POST['comment_tinymce_extended_toolbar']), null, 'no' );
-			}
-			
-			wp_redirect( admin_url( 'admin.php?page=comment-tinymce&update-status=true' ) );
-
+		if ( empty( $_POST ) || ! check_admin_referer( 'save_comment_tinymce_options', 'comment_tinymce_nonce' ) ) {
+			wp_die( __( 'Invalid request.', 'comments-tinymce' ) );
 		}
+
+		$option_keys = array(
+			'comment_tinymce_heading_one',
+			'comment_tinymce_heading_two',
+			'comment_tinymce_heading_three',
+			'comment_tinymce_heading_four',
+			'comment_tinymce_heading_five',
+			'comment_tinymce_heading_six',
+			'comment_tinymce_media_btn',
+			'comment_tinymce_pre_tag',
+			'comment_tinymce_blockquote',
+			'comment_tinymce_code_text_tab',
+			'comment_tinymce_in_edit_comment',
+			'comment_tinymce_fullscreen',
+			'comment_tinymce_extended_toolbar',
+			'comment_tinymce_strip_paste',
+		);
+
+		foreach ( $option_keys as $option_key ) {
+			$value = isset( $_POST[ $option_key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $option_key ] ) ) : '';
+			update_option( $option_key, $value );
+		}
+
+		wp_safe_redirect( admin_url( 'admin.php?page=comment-tinymce&update-status=true' ) );
+		exit;
 	}
 }
