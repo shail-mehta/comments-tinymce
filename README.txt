@@ -4,7 +4,7 @@ Tags: comments, comment-form, tinymce, comment-form-tinymce, tinymce-editor
 Requires at least: 5.0 or higher
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,8 @@ Users can easily add TinyMCE Editor in Comment Form in just one click.
 == Description ==
 
 Users can easily add TinyMCE Editor in Comment Form in just one click.
-User can also disable heading tags,Media Button & Pre Tags in tinymce editor. (Visual Mode)
+User can also disable heading tags, Media Button & Pre Tags in tinymce editor. (Visual Mode)
+Optional strip paste formatting and allowed HTML sync for disabled heading/pre tags.
 
 == Installation ==
 
@@ -26,6 +27,12 @@ User can also disable heading tags,Media Button & Pre Tags in tinymce editor. (V
 - Backend Side Settings
 
 == Changelog ==
+
+= 1.1.6 =
+- Added Option for Strip Paste Formatting in Visual Mode
+- Sync Allowed HTML Tags with Disabled Heading and Pre Tag Settings
+- Fixed PHP 8.2 Dynamic Property Deprecation Notice
+- Fixed Settings Save Notices for Unchecked Options and Invalid Nonce Action
 
 = 1.1.5 =
 - Added Option for Disable Fullscreen & Extended Toolbar in Visual Mode
@@ -77,5 +84,3 @@ User can also disable heading tags,Media Button & Pre Tags in tinymce editor. (V
 
 = 1.0.0 =
 - Initial Commit 
-
-== Upgrade Notice ==

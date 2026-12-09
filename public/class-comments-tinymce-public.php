@@ -109,39 +109,65 @@ class Comments_Tinymce_Public {
 	    return $args;
     }
     
-	/* Allow Tags in Comment Form Editor */ 
-    function comment_tinymce_form_allowed_tags() {
-		    global $allowedtags;
-		    $allowedtags['ul'] = array();
-		    $allowedtags['ol'] = array();
-		    $allowedtags['li'] = array();
-		    $allowedtags['strong'] = array();
-		    $allowedtags['ins'] = array(
-		        'datetime' => true
-		    );
-		    $allowedtags['del'] = array(
-		        'datetime' => true
-		    );
-		    $allowedtags['pre'] = array(
-		        'lang' => true,
-		        'line' => true
-		    );
-		    $allowedtags['span'] = array(
-		        'style' => true
-		    );
-		    $allowedtags['img'] = array(
-		        'width' => true,
-		        'height' => true,
-		        'src' => true,
-		        'alt' => true
-		    );
-		    $allowedtags['a'] = array(
-		        'target' => true,
-		        'href' => true,
-		        'title' => true,
-		    );
+	/**
+	 * Sync allowed comment HTML with TinyMCE UI settings.
+	 * Disabled heading / pre options are not allowed in saved comments.
+	 */
+	public function comment_tinymce_form_allowed_tags() {
+		global $allowedtags;
+
+		$allowedtags['ul']     = array();
+		$allowedtags['ol']     = array();
+		$allowedtags['li']     = array();
+		$allowedtags['strong'] = array();
+		$allowedtags['ins']    = array(
+			'datetime' => true,
+		);
+		$allowedtags['del'] = array(
+			'datetime' => true,
+		);
+		$allowedtags['span'] = array(
+			'style' => true,
+		);
+		$allowedtags['img'] = array(
+			'width'  => true,
+			'height' => true,
+			'src'    => true,
+			'alt'    => true,
+		);
+		$allowedtags['a'] = array(
+			'target' => true,
+			'href'   => true,
+			'title'  => true,
+		);
+
+		$heading_options = array(
+			'h1' => 'comment_tinymce_heading_one',
+			'h2' => 'comment_tinymce_heading_two',
+			'h3' => 'comment_tinymce_heading_three',
+			'h4' => 'comment_tinymce_heading_four',
+			'h5' => 'comment_tinymce_heading_five',
+			'h6' => 'comment_tinymce_heading_six',
+		);
+
+		foreach ( $heading_options as $tag => $option_key ) {
+			if ( empty( $this->comment_tinymce_options[ $option_key ] ) ) {
+				$allowedtags[ $tag ] = array();
+			} else {
+				unset( $allowedtags[ $tag ] );
+			}
+		}
+
+		if ( empty( $this->comment_tinymce_options['comment_tinymce_pre_tag'] ) ) {
+			$allowedtags['pre'] = array(
+				'lang' => true,
+				'line' => true,
+			);
+		} else {
+			unset( $allowedtags['pre'] );
+		}
 	}
-	function comment_tinymce_customize($init) { 
+	function comment_tinymce_customize( $init, $editor_id = '' ) {
 	    // Initialize an array to store the block formats
 	    $block_formats = array();
 
@@ -184,6 +210,16 @@ class Comments_Tinymce_Public {
 	    } else {
 	        $init['toolbar'] = 'formatselect';
 	    }
+
+		// Strip pasted styles/HTML for the frontend comment editor (and admin edit comment).
+		if ( ! empty( $this->comment_tinymce_options['comment_tinymce_strip_paste'] ) ) {
+			$is_comment_editor = ( 'comment' === $editor_id );
+			$is_admin_comment_editor = ( 'content' === $editor_id && isset( $GLOBALS['pagenow'] ) && 'comment.php' === $GLOBALS['pagenow'] );
+
+			if ( $is_comment_editor || $is_admin_comment_editor ) {
+				$init['paste_as_text'] = true;
+			}
+		}
 
 	    return $init; 
 	}

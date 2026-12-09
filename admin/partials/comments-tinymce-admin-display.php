@@ -20,7 +20,7 @@ $comment_tinymce_options = Comments_Tinymce::comment_tinymce_get_options();
     <h2><?php echo esc_html( 'Comment Form Editor With Tinymce Settings' );?></h2>
     <form method="post" action="<?php echo admin_url( 'admin-post.php' ); ?>" enctype="multipart/form-data">
         <input type="hidden" name="action" value="save_comment_tinymce_update_settings" />
-        <?php wp_nonce_field(-1,'save_comment_tinymce_options' ); ?>
+        <?php wp_nonce_field( 'save_comment_tinymce_options', 'comment_tinymce_nonce' ); ?>
         <?php if(isset($_GET["update-status"])): ?>
         <div class="notice notice-success is-dismissible">
             <p><?php echo esc_html( 'Settings save successfully!', 'comment-tinymce' ); ?></p>
@@ -117,6 +117,14 @@ $comment_tinymce_options = Comments_Tinymce::comment_tinymce_get_options();
                     <td>
                         <input type="checkbox" name="comment_tinymce_extended_toolbar" id="comment_tinymce_extended_toolbar" value="1"
                         <?php if(isset($comment_tinymce_options['comment_tinymce_extended_toolbar']) && $comment_tinymce_options['comment_tinymce_extended_toolbar'])  echo 'checked="checked"'; else ''; ?>/>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php echo esc_html( 'Strip Paste Formatting', 'comments-tinymce' ); ?></th>
+                    <td>
+                        <input type="checkbox" name="comment_tinymce_strip_paste" id="comment_tinymce_strip_paste" value="1"
+                        <?php if ( ! empty( $comment_tinymce_options['comment_tinymce_strip_paste'] ) ) echo 'checked="checked"'; ?>/>
+                        <p class="description"><?php echo esc_html( 'Paste text as plain text and remove styles copied from Word, Docs, or websites.', 'comments-tinymce' ); ?></p>
                     </td>
                 </tr>
             </table>
